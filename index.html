@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#051321" />
+    <meta
+      name="description"
+      content="CRM jurídico interno da LEX.OS AI para gestão de casos, prazos e atendimento."
+    />
+    <title>LEX.OS CRM Jurídico</title>
+    <link rel="icon" type="image/png" href="./assets/lexos-favicon.png" />
+    <link rel="apple-touch-icon" href="./assets/lexos-favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Ir para o conteúdo principal</a>
+    <div class="ambient-grid" aria-hidden="true">
+      <div class="grid-light"></div>
+      <div class="grid-crosshair grid-crosshair-x"></div>
+      <div class="grid-crosshair grid-crosshair-y"></div>
+    </div>
+
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Navegação principal">
+        <div class="brand-block">
+          <img class="brand-mark" src="./assets/lexos-logo.png" alt="LEX.OS AI" />
+          <div>
+            <p class="brand-name">LEX.OS</p>
+            <p class="brand-subtitle">CRM JURÍDICO</p>
+          </div>
+        </div>
+
+        <nav class="main-nav">
+          <p class="nav-caption">OPERAÇÃO</p>
+          <button class="nav-item is-active" type="button" data-view="dashboard">
+            <i data-lucide="layout-dashboard"></i><span>Visão geral</span>
+          </button>
+          <button class="nav-item" type="button" data-view="casos">
+            <i data-lucide="briefcase-business"></i><span>Casos</span>
+            <span class="nav-count">12</span>
+          </button>
+          <button class="nav-item" type="button" data-view="contatos">
+            <i data-lucide="contact-round"></i><span>Contatos</span>
+          </button>
+          <button class="nav-item" type="button" data-view="agenda">
+            <i data-lucide="calendar-days"></i><span>Agenda</span>
+          </button>
+          <button class="nav-item" type="button" data-view="tarefas">
+            <i data-lucide="list-checks"></i><span>Tarefas</span>
+            <span class="nav-alert">4</span>
+          </button>
+
+          <p class="nav-caption">INTELIGÊNCIA</p>
+          <button class="nav-item" type="button" data-view="atendimento">
+            <i data-lucide="messages-square"></i><span>Atendimento</span>
+            <span class="live-dot" aria-label="Há conversas em andamento"></span>
+          </button>
+          <button class="nav-item" type="button" data-view="documentos">
+            <i data-lucide="folder-lock"></i><span>Documentos</span>
+          </button>
+          <button class="nav-item" type="button" data-view="auditoria">
+            <i data-lucide="shield-check"></i><span>Auditoria</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button class="workspace-switcher" type="button" aria-label="Selecionar unidade">
+            <span class="workspace-monogram">LS</span>
+            <span>
+              <strong>LEX.OS Advocacia</strong>
+              <small>Unidade principal</small>
+            </span>
+            <i data-lucide="chevrons-up-down"></i>
+          </button>
+          <div class="user-block">
+            <span class="avatar">PS</span>
+            <span>
+              <strong>Paulo Soares</strong>
+              <small>Administrador</small>
+            </span>
+            <button class="icon-button" type="button" aria-label="Abrir configurações">
+              <i data-lucide="settings-2"></i>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <header class="mobile-header">
+        <div class="mobile-brand">
+          <img src="./assets/lexos-logo.png" alt="" />
+          <span>LEX.OS <small>CRM</small></span>
+        </div>
+        <button class="icon-button" type="button" id="mobile-search" aria-label="Pesquisar">
+          <i data-lucide="search"></i>
+        </button>
+      </header>
+
+      <main class="main-area" id="main-content" tabindex="-1">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" id="view-eyebrow">CENTRAL OPERACIONAL</p>
+            <h1 id="view-title">Visão geral</h1>
+          </div>
+          <div class="topbar-actions">
+            <button class="search-trigger" type="button" id="search-trigger">
+              <i data-lucide="search"></i>
+              <span>Buscar casos, contatos ou tarefas</span>
+              <kbd>Ctrl K</kbd>
+            </button>
+            <button class="icon-button has-indicator" type="button" aria-label="Abrir notificações">
+              <i data-lucide="bell"></i>
+            </button>
+            <button class="primary-button" type="button" data-open-modal="case">
+              <i data-lucide="plus"></i><span>Novo caso</span>
+            </button>
+          </div>
+        </header>
+
+        <section id="view-root" class="view-root" aria-live="polite"></section>
+      </main>
+
+      <nav class="mobile-nav" aria-label="Navegação mobile">
+        <button class="mobile-nav-item is-active" type="button" data-view="dashboard">
+          <i data-lucide="layout-dashboard"></i><span>Início</span>
+        </button>
+        <button class="mobile-nav-item" type="button" data-view="casos">
+          <i data-lucide="briefcase-business"></i><span>Casos</span>
+        </button>
+        <button class="mobile-create" type="button" data-open-modal="case" aria-label="Criar novo caso">
+          <i data-lucide="plus"></i>
+        </button>
+        <button class="mobile-nav-item" type="button" data-view="agenda">
+          <i data-lucide="calendar-days"></i><span>Agenda</span>
+        </button>
+        <button class="mobile-nav-item" type="button" data-view="tarefas">
+          <i data-lucide="list-checks"></i><span>Tarefas</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="modal-backdrop" id="case-modal" hidden>
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="case-modal-title">
+        <div class="modal-header">
+          <div>
+            <p class="eyebrow">CADASTRO JURÍDICO</p>
+            <h2 id="case-modal-title">Novo caso</h2>
+          </div>
+          <button class="icon-button" type="button" data-close-modal aria-label="Fechar">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <form id="case-form" class="case-form">
+          <label>
+            <span>Nome do caso</span>
+            <input required name="name" type="text" placeholder="Ex.: Rescisão contratual Oliveira" />
+          </label>
+          <label>
+            <span>Cliente</span>
+            <input required name="client" type="text" placeholder="Nome da pessoa ou empresa" />
+          </label>
+          <div class="form-grid">
+            <label>
+              <span>Área do Direito</span>
+              <select name="area">
+                <option>Cível</option>
+                <option>Trabalhista</option>
+                <option>Empresarial</option>
+                <option>Contratual</option>
+                <option>Tributário</option>
+              </select>
+            </label>
+            <label>
+              <span>Prioridade</span>
+              <select name="priority">
+                <option>Normal</option>
+                <option>Alta</option>
+                <option>Crítica</option>
+              </select>
+            </label>
+          </div>
+          <label>
+            <span>Resumo inicial</span>
+            <textarea name="summary" rows="4" placeholder="Registre apenas as informações essenciais da triagem."></textarea>
+          </label>
+          <div class="form-note">
+            <i data-lucide="shield-check"></i>
+            <span>O caso será criado com auditoria ativa e acesso restrito à equipe atribuída.</span>
+          </div>
+          <div class="modal-footer">
+            <button class="secondary-button" type="button" data-close-modal>Cancelar</button>
+            <button class="primary-button" type="submit">
+              <i data-lucide="folder-plus"></i><span>Criar caso</span>
+            </button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <aside class="detail-drawer" id="detail-drawer" aria-label="Detalhes do item" aria-hidden="true">
+      <div class="drawer-header">
+        <p class="eyebrow">VISÃO DETALHADA</p>
+        <button class="icon-button" type="button" id="close-drawer" aria-label="Fechar detalhes">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div id="drawer-content"></div>
+    </aside>
+
+    <div class="command-backdrop" id="command-palette" hidden>
+      <section class="command-palette" role="dialog" aria-modal="true" aria-label="Busca rápida">
+        <div class="command-input-wrap">
+          <i data-lucide="search"></i>
+          <input id="command-input" type="search" placeholder="Busque um caso, contato ou ação..." />
+          <kbd>Esc</kbd>
+        </div>
+        <div class="command-results" id="command-results"></div>
+      </section>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    <script src="./script.js"></script>
+  </body>
+</html>
