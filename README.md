@@ -5,7 +5,7 @@ Primeira versão navegável do módulo interno de CRM jurídico da LEX.OS AI.
 ## Executar localmente
 
 ```powershell
-npm start
+npm run dev
 ```
 
 A aplicação ficará disponível em `http://127.0.0.1:4300`.
